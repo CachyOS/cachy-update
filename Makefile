@@ -31,6 +31,9 @@ install:
 	# Install main script
 	install -Dm 755 "src/${pkgname}.sh" "${DESTDIR}${PREFIX}/bin/${pkgname}"
 
+	# Install terminal launcher
+	install -Dm 755 "src/${pkgname}-terminal.sh" "${DESTDIR}${PREFIX}/bin/${pkgname}-terminal"
+
 	# Install libraries
 	install -Dm 755 src/lib/* -t "${DESTDIR}${PREFIX}/share/${pkgname}/lib/"
 
@@ -52,6 +55,7 @@ endif
 
 	# Install .desktop files
 	install -Dm 644 "res/desktop/${pkgname}.desktop" "${DESTDIR}${PREFIX}/share/applications/${pkgname}.desktop"
+	install -Dm 644 "res/desktop/${pkgname}-gio.desktop" "${DESTDIR}${PREFIX}/share/applications/${pkgname}-gio.desktop"
 	install -Dm 644 "res/desktop/${pkgname}-tray.desktop" "${DESTDIR}${PREFIX}/share/applications/${pkgname}-tray.desktop"
 
 	# Install systemd units
@@ -96,6 +100,9 @@ uninstall:
 	# Delete main script
 	rm -f "${DESTDIR}${PREFIX}/bin/${pkgname}"
 
+	# Delete terminal launcher
+	rm -f "${DESTDIR}${PREFIX}/bin/${pkgname}-terminal"
+
 	# Delete share folder (contains libraries and example config)
 	rm -rf "${DESTDIR}${PREFIX}/share/${pkgname}/"
 
@@ -115,6 +122,7 @@ uninstall:
 
 	# Delete .desktop files
 	rm -f "${DESTDIR}${PREFIX}/share/applications/${pkgname}.desktop"
+	rm -f "${DESTDIR}${PREFIX}/share/applications/${pkgname}-gio.desktop"
 	rm -f "${DESTDIR}${PREFIX}/share/applications/${pkgname}-tray.desktop"
 
 	# Delete systemd units

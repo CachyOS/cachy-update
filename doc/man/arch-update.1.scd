@@ -147,10 +147,15 @@ In case you want `Arch-Update` to check for new updates only once at boot, you c
 
 ## Run Arch-Update in a specific terminal emulator
 
-"gio" (used to launch the `arch-update` terminal application via the `arch-update.desktop` file when the systray applet is clicked) currently has a default limited list of known terminal emulators.  
-As such, if you don't have any of these "known" terminal emulators installed on your system, you might face an issue where clicking the systray applet does nothing (as `gio` couldn't find a terminal emulator from the said list). Incidentally, you might have multiple terminal emulators installed on your systemi and you may want to force Arch-Update to use a specific one. In both cases, you can specify which terminal emulator to use.
+When launched from the systray applet or its desktop entry, Arch-Update starts through `arch-update-terminal`, which selects a terminal emulator in this order:
 
-To do so, install the `xdg-terminal-exec` package (https://archlinux.org/packages/?name=xdg-terminal-exec), create the `~/.config/xdg-terminals.list` file and add the name of the `.desktop` file of your terminal emulator of choice in it (e.g. `Alacritty.desktop`).
+- the `TERMINAL` environment variable (if set and found in `PATH`; optional `TERMINAL_EXEC_ARG` overrides the execute flag, default: `-e`)
+- `xdg-terminal-exec` (the freedesktop Default Terminal Execution specification)
+- `exo-open --launch TerminalEmulator` on XFCE
+- `x-terminal-emulator` on Debian-based distributions
+- a GLib/GIO fallback for legacy terminal lists
+
+To force a specific terminal emulator, the recommended method is to install the `xdg-terminal-exec` package (https://archlinux.org/packages/?name=xdg-terminal-exec), create the `~/.config/xdg-terminals.list` file and add the desktop entry ID of your terminal emulator in it (for example `org.kde.kwi.desktop` or `Alacritty.desktop`).
 
 See https://github.com/Vladimir-csp/xdg-terminal-exec?tab=readme-ov-file#configuration for more details.
 

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Cachy-Update (GLib fallback)
+Comment=Legacy terminal launch fallback for Cachy-Update
+Icon=cachy-update-blue
+Type=Application
+Terminal=true
+Exec=arch-update
+NoDisplay=true
+Categories=Utility;
