@@ -230,7 +230,7 @@ When launched from the systray applet or its desktop entry, Cachy-Update starts 
 - `x-terminal-emulator` on Debian-based distributions
 - a GLib/GIO fallback for legacy terminal lists
 
-To force a specific terminal emulator, the recommended method is to install the [xdg-terminal-exec package](https://archlinux.org/packages/?name=xdg-terminal-exec), create the `~/.config/xdg-terminals.list` file and add the desktop entry ID of your terminal emulator in it (for example `org.kde.kwi.desktop` or `Alacritty.desktop`).  
+To force a specific terminal emulator, the recommended method is to install the [xdg-terminal-exec package](https://packages.cachyos.org/package/extra/x86_64/xdg-terminal-exec), create the `~/.config/xdg-terminals.list` file and add the desktop entry ID of your terminal emulator in it (for example `org.kde.kwi.desktop` or `Alacritty.desktop`).  
 See <https://github.com/Vladimir-csp/xdg-terminal-exec?tab=readme-ov-file#configuration> for more details.
 
 ## Reproduce the pre-compiled tray binary from source
