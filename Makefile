@@ -24,8 +24,7 @@ endif
 	done
 
 test:
-	# Run some simple unit tests on basic functions
-	bats test/case/basic_functions.bats
+	bats test/case
 
 install:
 	# Install main script

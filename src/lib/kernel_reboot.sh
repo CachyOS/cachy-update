@@ -4,11 +4,24 @@
 # https://github.com/Antiz96/arch-update
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-kernel_file="/usr/lib/modules/$(uname -r)/vmlinuz"
+prompt_kernel_reboot() {
+	local kernel_file
+	kernel_file="/usr/lib/modules/$(uname -r)/vmlinuz"
 
-if ! [ -f "${kernel_file}" ]; then
+	if [ -f "${kernel_file}" ]; then
+		info_msg "$(eval_gettext "No pending kernel update found\n")"
+		return 0
+	fi
+
+	# shellcheck disable=SC2154
+	if [ -z "${boot_deployment_verified}" ] && ! check_boot_deployment; then
+		return 0
+	fi
+
 	main_msg "$(eval_gettext "Reboot required:\nThere's a pending kernel update on your system requiring a reboot to be applied\n")"
-	ask_msg "$(eval_gettext "Would you like to reboot now? [y/N]")"
+	if ! ask_msg "$(eval_gettext "Would you like to reboot now? [y/N]")"; then
+		return 0
+	fi
 
 	# shellcheck disable=SC2154
 	case "${answer}" in
@@ -24,6 +37,11 @@ if ! [ -f "${kernel_file}" ]; then
 				tput civis ; echo -ne "${blue}==>${color_off}${bold} $(eval_gettext "Rebooting in \${sec}...\r")${color_off}"
 				sleep 1
 			done
+			echo
+
+			if ! check_boot_deployment; then
+				return 0
+			fi
 
 			if ! systemctl reboot; then
 				echo
@@ -35,9 +53,9 @@ if ! [ -f "${kernel_file}" ]; then
 		;;
 		*)
 			echo
-			warning_msg "$(eval_gettext "The reboot hasn't been performed\nPlease, consider rebooting to finalize the pending kernel update\n")"
+			if check_boot_deployment; then
+				warning_msg "$(eval_gettext "The reboot hasn't been performed\nPlease, consider rebooting to finalize the pending kernel update\n")"
+			fi
 		;;
 	esac
-else
-	info_msg "$(eval_gettext "No pending kernel update found\n")"
-fi
+}

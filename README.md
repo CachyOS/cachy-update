@@ -28,7 +28,8 @@ Features:
 - Check for recent Arch Linux news (and offers to display them if there are).
 - Check for orphan packages (and offers to remove them if there are).
 - Check for old & uninstalled packages in cache (and offers to remove them if there are).
-- Check for pending kernel update requiring a reboot (and offers to do so if there's one).
+- Check for a pending kernel update and offer to reboot. With the CachyOS boot deployment pending hook
+  enabled, reboot advice requires a successful `cachyos-boot-check`.
 - Check for services requiring a post upgrade restart (and offers to do so if there are).
 - Support for `sudo`, `sudo-rs`, `doas` & `run0`.
 - Extensive CLI.

@@ -8,10 +8,14 @@ if [ -n "${packages}" ]; then
 	echo
 	main_msg "$(eval_gettext "Updating Packages...\n")"
 
+	# shellcheck disable=SC2034
+	boot_update_attempted="true"
 	# shellcheck disable=SC2154
 	if ! "${su_cmd}" pacman --color "${pacman_color_opt}" -Syu; then
 		echo
-		error_msg "$(eval_gettext "An error has occurred during the update process\nThe update has been aborted\n")" && quit_msg
+		error_msg "$(eval_gettext "An error has occurred during the update process\n")"
+		check_boot_after_package_operation
+		quit_msg
 		exit 5
 	else
 		true > "${statedir}/last_updates_check_packages"
@@ -28,10 +32,13 @@ if [ -n "${aur_packages}" ]; then
 
 	main_msg "$(eval_gettext "Updating AUR Packages...\n")"
 
+	# shellcheck disable=SC2034
+	boot_update_attempted="true"
 	# shellcheck disable=SC2154
 	if ! "${aur_helper}" --color "${pacman_color_opt}" "${devel_flag[@]}" -Sua; then
 		echo
 		warning_msg "$(eval_gettext "An error has occurred during the update process\nThe update has been aborted\n")"
+		# shellcheck disable=SC2034
 		error_during_update="true"
 	else
 		true > "${statedir}/last_updates_check_aur"
@@ -48,15 +55,10 @@ if [ -n "${flatpak_packages}" ]; then
 	if ! flatpak update; then
 		echo
 		warning_msg "$(eval_gettext "An error has occurred during the update process\nThe update has been aborted\n")"
+		# shellcheck disable=SC2034
 		error_during_update="true"
 	else
 		true > "${statedir}/last_updates_check_flatpak"
 		cat "${statedir}"/last_updates_check_{packages,aur,flatpak} > "${statedir}/last_updates_check"
 	fi
-fi
-
-if [ -z "${error_during_update}" ]; then
-	icon_up-to-date
-	echo
-	info_msg "$(eval_gettext "The update has been applied\n")"
 fi

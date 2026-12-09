@@ -31,6 +31,23 @@ fi
 # shellcheck source=src/lib/list_packages.sh disable=SC2154
 source "${libdir}/list_packages.sh"
 
+# shellcheck source=src/lib/boot_check.sh
+source "${libdir}/boot_check.sh"
+# Load the handler before pacman can replace the installed updater libraries.
+# shellcheck source=src/lib/kernel_reboot.sh
+source "${libdir}/kernel_reboot.sh"
+boot_update_attempted=""
+boot_check_container=""
+boot_check_active=""
+boot_deployment_verified=""
+boot_check_failed=""
+
+if systemd-detect-virt --container --quiet; then
+	boot_check_container="true"
+elif boot_verification_enabled; then
+	boot_check_active="true"
+fi
+
 # If the user gave the confirmation to proceed to apply updates
 if [ -n "${proceed_with_update}" ]; then
 	# Source the "list_news" library which displays the latest Arch news and offers to read them
@@ -68,10 +85,22 @@ source "${libdir}/packages_cache.sh"
 # shellcheck source=src/lib/pacnew_files.sh
 #source "${libdir}/pacnew_files.sh"
 
-# Source the "kernel_reboot" library which checks if there's a pending kernel update requiring a reboot to be applied (unless the "kernel-modules-hook" or "mkmm" package is installed, or we're running from a container)
-if ! pacman -Q kernel-modules-hook &> /dev/null && ! pacman -Q mkmm &> /dev/null && ! systemd-detect-virt --container --quiet; then
-	# shellcheck source=src/lib/kernel_reboot.sh
-	source "${libdir}/kernel_reboot.sh"
+if ! check_boot_after_package_operation; then
+	boot_check_failed="true"
+fi
+
+if [ -n "${proceed_with_update}" ] && [ -z "${error_during_update}" ]; then
+	icon_up-to-date
+	if [ -z "${boot_check_failed}" ]; then
+		echo
+		info_msg "$(eval_gettext "The update has been applied\n")"
+	fi
+fi
+
+# Module preservation only affects whether a verified deployment warrants a reboot.
+if [ -z "${boot_check_failed}" ] && [ -z "${boot_check_container}" ] &&
+	! pacman -Q kernel-modules-hook &> /dev/null && ! pacman -Q mkmm &> /dev/null; then
+	prompt_kernel_reboot
 fi
 
 # Source the "restart_services" library which displays services requiring a post update restart and offers to restart them if packages were updated

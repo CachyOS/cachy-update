@@ -128,7 +128,7 @@ msgid "Would you like to remove these Flatpak unused packages now? [y/N]"
 msgstr ""
 
 #: src/lib/flatpak_unused_packages.sh:21 src/lib/full_upgrade.sh:19
-#: src/lib/kernel_reboot.sh:15 src/lib/list_packages.sh:83
+#: src/lib/kernel_reboot.sh:28 src/lib/list_packages.sh:83
 #: src/lib/orphan_packages.sh:21 src/lib/packages_cache.sh:31
 #: src/lib/pacnew_files.sh:21
 #, sh-format
@@ -136,7 +136,7 @@ msgid "Y"
 msgstr ""
 
 #: src/lib/flatpak_unused_packages.sh:21 src/lib/full_upgrade.sh:19
-#: src/lib/kernel_reboot.sh:15 src/lib/list_packages.sh:83
+#: src/lib/kernel_reboot.sh:28 src/lib/list_packages.sh:83
 #: src/lib/orphan_packages.sh:21 src/lib/packages_cache.sh:31
 #: src/lib/pacnew_files.sh:21
 #, sh-format
@@ -338,40 +338,59 @@ msgid ""
 "information"
 msgstr ""
 
-#: src/lib/kernel_reboot.sh:10
+#: src/lib/kernel_reboot.sh:21
 #, sh-format
 msgid ""
 "Reboot required:\\nThere's a pending kernel update on your system requiring "
 "a reboot to be applied\\n"
 msgstr ""
 
-#: src/lib/kernel_reboot.sh:11
+#: src/lib/kernel_reboot.sh:22
 #, sh-format
 msgid "Would you like to reboot now? [y/N]"
 msgstr ""
 
-#: src/lib/kernel_reboot.sh:24
+#: src/lib/kernel_reboot.sh:37
 #, sh-format
 msgid "Rebooting in ${sec}...\\r"
 msgstr ""
 
-#: src/lib/kernel_reboot.sh:30
+#: src/lib/kernel_reboot.sh:48
 #, sh-format
 msgid ""
 "An error has occurred during the reboot process\\nThe reboot has been "
 "aborted\\n"
 msgstr ""
 
-#: src/lib/kernel_reboot.sh:38
+#: src/lib/kernel_reboot.sh:57
 #, sh-format
 msgid ""
 "The reboot hasn't been performed\\nPlease, consider rebooting to finalize "
 "the pending kernel update\\n"
 msgstr ""
 
-#: src/lib/kernel_reboot.sh:42
+#: src/lib/kernel_reboot.sh:12
 #, sh-format
 msgid "No pending kernel update found\\n"
+msgstr ""
+
+#: src/lib/boot_check.sh:38
+#, sh-format
+msgid ""
+"Boot deployment checks failed. Repair and verify the boot configuration "
+"before rebooting.\\n"
+msgstr ""
+
+#: src/lib/boot_check.sh:41
+#, sh-format
+msgid ""
+"Boot deployment could not be verified. Check the boot configuration before "
+"rebooting.\\n"
+msgstr ""
+
+#: src/lib/update.sh:16
+#, sh-format
+msgid "An error has occurred during the update process\\n"
 msgstr ""
 
 #: src/lib/list_news.sh:7
@@ -704,24 +723,24 @@ msgstr ""
 msgid "Updating Packages...\\n"
 msgstr ""
 
-#: src/lib/update.sh:14 src/lib/update.sh:34 src/lib/update.sh:50
+#: src/lib/update.sh:40 src/lib/update.sh:57
 #, sh-format
 msgid ""
 "An error has occurred during the update process\\nThe update has been "
 "aborted\\n"
 msgstr ""
 
-#: src/lib/update.sh:29
+#: src/lib/update.sh:33
 #, sh-format
 msgid "Updating AUR Packages...\\n"
 msgstr ""
 
-#: src/lib/update.sh:46
+#: src/lib/update.sh:53
 #, sh-format
 msgid "Updating Flatpak Packages...\\n"
 msgstr ""
 
-#: src/lib/update.sh:61
+#: src/lib/full_upgrade.sh:96
 #, sh-format
 msgid "The update has been applied\\n"
 msgstr ""

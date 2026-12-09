@@ -22,6 +22,8 @@ if [ "${#orphan_packages[@]}" -gt 0 ]; then
 			echo
 			main_msg "$(eval_gettext "Removing Orphan Packages...\n")"
 
+			# shellcheck disable=SC2034
+			boot_update_attempted="true"
 			# shellcheck disable=SC2154
 			if ! "${su_cmd}" pacman --color "${pacman_color_opt}" -Rns "${orphan_packages[@]}"; then
 				echo
