@@ -128,6 +128,9 @@ check_aur_helper() {
 			elif command -v pikaur > /dev/null; then
 				# shellcheck disable=SC2034
 				aur_helper="pikaur"
+			elif command -v lar > /dev/null; then
+				# shellcheck disable=SC2034
+				aur_helper="lar"
 			fi
 		else
 			if ! command -v "${aur_helper}" > /dev/null; then
