@@ -562,7 +562,7 @@ msgstr "Налична е 1 актуализация"
 #: src/tray/src/tray.rs:250
 #, sh-format
 msgid "Run Cachy-Update"
-msgstr "Стартиране на Cachy-Update"
+msgstr "Стартирайте Cachy-Update"
 
 #: src/lib/notification.sh:16 src/lib/notification.sh:19
 #: src/lib/notification.sh:23 src/lib/notification.sh:25
@@ -890,10 +890,6 @@ msgstr "Последна проверка преди {last_check}"
 #, rust-format
 msgid "Next check in {next_check}"
 msgstr "Следваща проверка след {next_check}"
-
-#: src/tray/src/tray.rs:250
-msgid "Run Arch-Update"
-msgstr "Стартирайте Arch-Update"
 
 #: src/tray/src/tray.rs:258
 msgid "Check for updates"
